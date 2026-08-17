@@ -1,6 +1,6 @@
 // brand
 export const BRAND = {
-  name: "Embosa Homes",
+  name: "Palace Real Estate",
   tagline: "Where Vision Meets Address",
   founded: 2015,
   location: "Ethiopia Addis Ababa",
