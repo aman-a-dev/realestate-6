@@ -65,6 +65,12 @@ export const agencies = {
     phone: "+251 000 000 000",
     location: "Addis Ababa, Ethiopia",
   },
+  ulima: {
+    name: "Ulima RealEstate",
+    logo: "/agencies/ulima.png",
+    phone: "+251 000 000 000",
+    location: "Addis Ababa, Ethiopia",
+  },
   default: {
     name: "Real Estate",
     logo: "/logo.png",
