@@ -91,7 +91,7 @@ export default function Navbar({ agency = "default" }: NavbarProps) {
               return (
                 <li key={link.href} className="relative">
                   <Link
-                    href={`${agency}${link.href}`}
+                    href={`/${agency}${link.href}`}
                     className={cn(
                       "relative z-10 block px-3 py-2 text-[13px] font-medium uppercase tracking-wide transition-colors lg:px-4 lg:text-sm",
                       active
@@ -278,7 +278,7 @@ function MobileMenu({
                 className="flex items-center justify-between"
               >
                 <Link
-                  href={`${agency}${href}`}
+                  href={`/${agency}${href}`}
                   onClick={onClose}
                   className={cn(
                     "font-display text-[13vw] font-semibold uppercase leading-[1.05] tracking-tight transition-colors xs:text-[52px]",
