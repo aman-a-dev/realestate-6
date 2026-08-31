@@ -1,9 +1,10 @@
 // brand
 export const BRAND = {
-  name: "Palace Real Estate",
+  name: "RealEstate",
   tagline: "Where Vision Meets Address",
   founded: 2015,
   location: "Ethiopia Addis Ababa",
+  phone: "+251900000000",
 } as const;
 
 // About data
