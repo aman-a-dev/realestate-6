@@ -84,8 +84,10 @@ export default function Footer({ agency = "default" }: FooterProps) {
             </p>
             <ul className="mt-5 space-y-3">
               {navLinks.map((link) => (
-                <li key={link.href}>
-                  <FooterLink href={link.href}>{link.label}</FooterLink>
+                <li key={agency + link.href}>
+                  <FooterLink href={`/${agency}${link.href}`}>
+                    {link.label}
+                  </FooterLink>
                 </li>
               ))}
             </ul>
