@@ -1,6 +1,6 @@
 // brand
 export const BRAND = {
-  name: "RealEstate",
+  name: "Demo RealEstate",
   tagline: "Where Vision Meets Address",
   founded: 2015,
   location: "Ethiopia Addis Ababa",

@@ -8,7 +8,7 @@ import Landing from "@/components/blocks/landing";
 import FlowingMenu from "@/components/primitives/flowing-menu";
 
 export default function Home() {
-  const topProperties = properties.slice(0, 5);
+  const topProperties = properties.slice(0, 6);
   return (
     <main className="min-h-screen">
       <Hero />

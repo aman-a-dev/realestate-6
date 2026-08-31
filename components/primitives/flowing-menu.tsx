@@ -1,5 +1,4 @@
 "use client";
-
 import React, { useRef, useEffect, useState } from "react";
 import { gsap } from "gsap";
 
@@ -26,6 +25,7 @@ interface MenuItemProps extends MenuItemData {
   marqueeTextColor: string;
   borderColor: string;
   isFirst: boolean;
+  isActive: boolean;
 }
 
 const FlowingMenu: React.FC<FlowingMenuProps> = ({
@@ -37,6 +37,36 @@ const FlowingMenu: React.FC<FlowingMenuProps> = ({
   marqueeTextColor = "#120F17",
   borderColor = "#fff",
 }) => {
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const prevIndexRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (items.length === 0) return;
+
+    // Triggers a random item every 1 second
+    const interval = setInterval(() => {
+      let randomIdx = Math.floor(Math.random() * items.length);
+
+      // Prevent the same item from animating twice in a row
+      if (items.length > 1) {
+        while (randomIdx === prevIndexRef.current) {
+          randomIdx = Math.floor(Math.random() * items.length);
+        }
+      }
+      prevIndexRef.current = randomIdx;
+
+      setActiveIndex(randomIdx);
+
+      // Close the animation after 800ms.
+      // (This leaves a 200ms visual gap before the next 1s interval fires)
+      setTimeout(() => {
+        setActiveIndex(null);
+      }, 800);
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [items.length]);
+
   return (
     <div
       className="w-full h-full overflow-hidden"
@@ -53,6 +83,7 @@ const FlowingMenu: React.FC<FlowingMenuProps> = ({
             marqueeTextColor={marqueeTextColor}
             borderColor={borderColor}
             isFirst={idx === 0}
+            isActive={idx === activeIndex}
           />
         ))}
       </nav>
@@ -70,16 +101,19 @@ const MenuItem: React.FC<MenuItemProps> = ({
   marqueeTextColor,
   borderColor,
   isFirst,
+  isActive,
 }) => {
   const itemRef = useRef<HTMLDivElement>(null);
   const marqueeRef = useRef<HTMLDivElement>(null);
   const marqueeInnerRef = useRef<HTMLDivElement>(null);
   const animationRef = useRef<gsap.core.Tween | null>(null);
   const [repetitions, setRepetitions] = useState(4);
-  const [isAnimating, setIsAnimating] = useState(false);
-
   const animationDefaults = { duration: 0.6, ease: "expo" };
 
+  // Store the random edge direction so it slides out the same way it slid in
+  const edgeRef = useRef<"top" | "bottom">("bottom");
+
+  // ── Calculate marquee repetitions ──────────────────────────────
   useEffect(() => {
     const calculateRepetitions = () => {
       if (!marqueeInnerRef.current) return;
@@ -92,12 +126,12 @@ const MenuItem: React.FC<MenuItemProps> = ({
       const needed = Math.ceil(viewportWidth / contentWidth) + 2;
       setRepetitions(Math.max(4, needed));
     };
-
     calculateRepetitions();
     window.addEventListener("resize", calculateRepetitions);
     return () => window.removeEventListener("resize", calculateRepetitions);
   }, [text, image]);
 
+  // ── Continuous marquee scroll ──────────────────────────────────
   useEffect(() => {
     const setupMarquee = () => {
       if (!marqueeInnerRef.current) return;
@@ -111,7 +145,6 @@ const MenuItem: React.FC<MenuItemProps> = ({
       if (animationRef.current) {
         animationRef.current.kill();
       }
-
       animationRef.current = gsap.to(marqueeInnerRef.current, {
         x: -contentWidth,
         duration: speed,
@@ -119,7 +152,6 @@ const MenuItem: React.FC<MenuItemProps> = ({
         repeat: -1,
       });
     };
-
     const timer = setTimeout(setupMarquee, 50);
     return () => {
       clearTimeout(timer);
@@ -129,63 +161,38 @@ const MenuItem: React.FC<MenuItemProps> = ({
     };
   }, [text, image, repetitions, speed]);
 
-  // Intersection Observer for viewport center detection
+  // ── Slide marquee in / out based on random trigger ─────────────
   useEffect(() => {
-    if (!itemRef.current) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !isAnimating) {
-            // Element is in center of viewport
-            triggerAnimation();
-          }
-        });
-      },
-      {
-        threshold: 0.5, // Trigger when 50% of element is visible
-        rootMargin: "0px",
-      },
-    );
-
-    observer.observe(itemRef.current);
-
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
-
-  const triggerAnimation = () => {
-    if (!itemRef.current || !marqueeRef.current || !marqueeInnerRef.current)
-      return;
-
-    setIsAnimating(true);
-
-    // Determine which edge to animate from based on position
-    const rect = itemRef.current.getBoundingClientRect();
-    const viewportCenter = window.innerHeight / 2;
-    const itemCenter = rect.top + rect.height / 2;
-    const edge = itemCenter < viewportCenter ? "top" : "bottom";
-
-    gsap
-      .timeline({ defaults: animationDefaults })
-      .set(marqueeRef.current, { y: edge === "top" ? "-101%" : "101%" }, 0)
-      .set(marqueeInnerRef.current, { y: edge === "top" ? "101%" : "-101%" }, 0)
-      .to([marqueeRef.current, marqueeInnerRef.current], { y: "0%" }, 0);
-  };
-
-  const resetAnimation = () => {
     if (!marqueeRef.current || !marqueeInnerRef.current) return;
 
-    setIsAnimating(false);
+    if (isActive) {
+      // Pick a random edge (top or bottom) for the entry animation
+      edgeRef.current = Math.random() > 0.5 ? "top" : "bottom";
+      const edge = edgeRef.current;
 
-    gsap
-      .timeline({ defaults: animationDefaults })
-      .to(marqueeRef.current, { y: "101%" }, 0)
-      .to(marqueeInnerRef.current, { y: "-101%" }, 0)
-      .set(marqueeRef.current, { y: "101%" }, 0.6)
-      .set(marqueeInnerRef.current, { y: "-101%" }, 0.6);
-  };
+      gsap
+        .timeline({ defaults: animationDefaults })
+        .set(marqueeRef.current, { y: edge === "top" ? "-101%" : "101%" }, 0)
+        .set(
+          marqueeInnerRef.current,
+          { y: edge === "top" ? "101%" : "-101%" },
+          0,
+        )
+        .to([marqueeRef.current, marqueeInnerRef.current], { y: "0%" }, 0);
+    } else {
+      // Use the same edge to exit smoothly
+      const edge = edgeRef.current;
+
+      gsap
+        .timeline({ defaults: animationDefaults })
+        .to(marqueeRef.current, { y: edge === "top" ? "-101%" : "101%" }, 0)
+        .to(
+          marqueeInnerRef.current,
+          { y: edge === "top" ? "101%" : "-101%" },
+          0,
+        );
+    }
+  }, [isActive]);
 
   return (
     <div
@@ -199,6 +206,7 @@ const MenuItem: React.FC<MenuItemProps> = ({
       >
         {text}
       </span>
+
       <div
         className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none translate-y-[101%]"
         ref={marqueeRef}

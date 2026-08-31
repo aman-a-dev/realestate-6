@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils";
 import Logo from "./logo";
 import { BRAND } from "@/lib/data";
 import { Button } from "@/components/ui/button";
+import { getAgency } from "@/lib/agencies";
 
 /* ─── Types ─── */
 export type NavLink = {
@@ -36,7 +37,12 @@ export const navLinks: NavLink[] = [
 ];
 
 /* ─── Component ─── */
-export default function Navbar() {
+interface NavbarProps {
+  agency?: string;
+}
+
+export default function Navbar({ agency = "default" }: NavbarProps) {
+  const company = getAgency(agency);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
@@ -76,7 +82,7 @@ export default function Navbar() {
         )}
       >
         <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-20 md:px-8 lg:px-10">
-          <LogoIcon />
+          <LogoIcon agency={agency} />
 
           {/* Desktop / tablet navigation */}
           <ul className="hidden items-center gap-0.5 md:flex lg:gap-1">
@@ -148,7 +154,11 @@ export default function Navbar() {
       {/* Mobile menu overlay */}
       <AnimatePresence>
         {menuOpen && (
-          <MobileMenu onClose={() => setMenuOpen(false)} pathname={pathname} />
+          <MobileMenu
+            onClose={() => setMenuOpen(false)}
+            pathname={pathname}
+            agency={agency}
+          />
         )}
       </AnimatePresence>
     </>
@@ -156,16 +166,18 @@ export default function Navbar() {
 }
 
 /* ─── Logo ─── */
-function LogoIcon() {
+function LogoIcon({ agency }: { agency?: string }) {
+  const company = getAgency(agency || "default");
+
   return (
     <Link
       href="/"
       className="flex items-center justify-center gap-2.5"
       aria-label="Meridian home"
     >
-      <Logo />
+      <Logo agency={agency} />
       <span className="font-display text-[17px] font-light tracking-tight text-forest-900 md:text-[19px]">
-        {BRAND.name}
+        {company.name || BRAND.name}
       </span>
     </Link>
   );
@@ -214,10 +226,14 @@ const itemVariants: Variants = {
 function MobileMenu({
   onClose,
   pathname,
+  agency,
 }: {
   onClose: () => void;
   pathname: string;
+  agency?: string;
 }) {
+  const company = getAgency(agency || "default");
+
   return (
     <motion.div
       variants={overlayVariants}
@@ -229,7 +245,7 @@ function MobileMenu({
       {/* Header */}
       <div className="flex h-16 shrink-0 items-center justify-between px-5">
         <span className="flex items-center gap-2.5 font-display text-[17px] font-semibold tracking-tight">
-          <LogoIcon />
+          <LogoIcon agency={agency} />
         </span>
         <Button
           variant="ghost"
@@ -290,8 +306,8 @@ function MobileMenu({
         exit={{ opacity: 0, transition: { duration: 0.15 } }}
         className="flex shrink-0 flex-col gap-1 px-5 py-6 text-xs uppercase tracking-widest text-ivory-50/40 xs:flex-row xs:items-center xs:justify-between"
       >
-        <span>Addis Ababa</span>
-        <span>{BRAND.phone}</span>
+        <span>{company.location || BRAND.location}</span>
+        <span>{company.phone || BRAND.phone}</span>
       </motion.div>
     </motion.div>
   );

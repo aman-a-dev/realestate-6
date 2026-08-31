@@ -24,6 +24,8 @@ import { Input } from "@/components/ui/input";
 import Link from "next/link";
 import { properties } from "@/lib/properties";
 import { StaggeredPopInView } from "@/components/primitives/staggered-popin-view";
+import { BRAND } from "@/lib/data";
+import { getAgency } from "@/lib/agencies";
 
 // --- helpers ---
 const formatPrice = (price: number, status: string) => {
@@ -88,7 +90,11 @@ const dropdownItemVariants: Variants = {
 };
 
 // --- Hero component ---
-export default function Hero() {
+interface HeroProps {
+  agency?: string;
+}
+
+export default function Hero({ agency = "default" }: HeroProps) {
   const [query, setQuery] = useState("");
   const [isFocused, setIsFocused] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -155,11 +161,21 @@ export default function Hero() {
 
   const showDropdown = isFocused && query.trim().length > 0;
 
+  const company = getAgency(agency);
+
+  // Split the company name into two parts for the hero display
+  const nameParts = company.name.split(" ");
+  const word1 = nameParts[0] || BRAND.name.split(" ")[0] || "";
+  const word2 =
+    nameParts.slice(1).join(" ") ||
+    BRAND.name.split(" ").slice(1).join(" ") ||
+    "";
+
   return (
     // ✅ FIX: Changed min-h-screen to min-h-[100dvh] to prevent vertical mobile address bar jitter
     <section className="relative w-full min-h-[100dvh] bg-background overflow-x-hidden">
       {/* ============================================================
-          LAYER 1 (z-0): DOCHNAH text — More top spacing, centered on mobile
+          LAYER 1 (z-0): text — More top spacing, centered on mobile
           ============================================================ */}
       <motion.div
         className="absolute inset-0 z-0 flex items-start justify-center sm:justify-start pointer-events-none select-none px-4 sm:px-0"
@@ -175,7 +191,7 @@ export default function Hero() {
             marginTop: "max(3vh, 1rem)",
           }}
         >
-          <StaggeredPopInView text="Dream" inView={true} duration={0.08} />
+          <StaggeredPopInView text={word1} inView={true} duration={0.08} />
         </h1>
       </motion.div>
 
@@ -220,7 +236,7 @@ export default function Hero() {
               marginTop: "0.5rem",
             }}
           >
-            RealEstate
+            {word2}
           </h2>
         </motion.div>
 

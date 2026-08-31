@@ -16,6 +16,7 @@ import { navLinks } from "./navbar";
 import Logo from "./logo";
 import { BRAND } from "@/lib/data";
 import { useRouter } from "next/navigation";
+import { getAgency } from "@/lib/agencies";
 
 const socials = [
   { label: "Instagram", href: "https://instagram.com", icon: Camera },
@@ -32,9 +33,14 @@ const fadeUp: Variants = {
   }),
 };
 
-export default function Footer() {
+interface FooterProps {
+  agency?: string;
+}
+
+export default function Footer({ agency = "default" }: FooterProps) {
   const year = new Date().getFullYear();
   const router = useRouter();
+  const company = getAgency(agency);
 
   return (
     <footer className="relative overflow-hidden">
@@ -48,10 +54,12 @@ export default function Footer() {
           {/* Brand */}
           <motion.div variants={fadeUp} custom={0}>
             <Link href="/" className="flex items-center gap-2.5">
-              <Logo />
+              <Logo agency={agency} />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ivory-50/55">
-              {BRAND.name} across Addis Ababa — considered listings, no noise.
+              {company.name || BRAND.name} across{" "}
+              {company.location || BRAND.location} — considered listings, no
+              noise.
             </p>
             <div className="mt-6 flex items-center gap-2">
               {socials.map(({ label, href, icon: Icon }) => (
@@ -131,7 +139,7 @@ export default function Footer() {
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           style={{ transformOrigin: "left" }}
-          className="mt-16 h-px w-full"
+          className="mt-16 h-px w-full bg-ivory-50/20"
         />
 
         {/* Bottom bar */}

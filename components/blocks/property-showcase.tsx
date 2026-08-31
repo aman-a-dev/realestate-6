@@ -72,7 +72,7 @@ export default function PropertyShowcase() {
 
         // Initial: image clipped to bottom-right corner (diagonal hidden)
         gsap.set(image, {
-          clipPath: "polygon(100% 100%, 100% 100%, 100% 100%, 0% 0%)",
+          clipPath: "polygon(100% 100%, 100% 100%, 100% 100%, 100% 100%)",
           scale: 1.15,
         });
 
