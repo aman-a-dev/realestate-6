@@ -76,20 +76,9 @@ const MenuItem: React.FC<MenuItemProps> = ({
   const marqueeInnerRef = useRef<HTMLDivElement>(null);
   const animationRef = useRef<gsap.core.Tween | null>(null);
   const [repetitions, setRepetitions] = useState(4);
+  const [isAnimating, setIsAnimating] = useState(false);
 
   const animationDefaults = { duration: 0.6, ease: "expo" };
-
-  const findClosestEdge = (
-    mouseX: number,
-    mouseY: number,
-    width: number,
-    height: number,
-  ): "top" | "bottom" => {
-    const topEdgeDist = Math.pow(mouseX - width / 2, 2) + Math.pow(mouseY, 2);
-    const bottomEdgeDist =
-      Math.pow(mouseX - width / 2, 2) + Math.pow(mouseY - height, 2);
-    return topEdgeDist < bottomEdgeDist ? "top" : "bottom";
-  };
 
   useEffect(() => {
     const calculateRepetitions = () => {
@@ -140,16 +129,43 @@ const MenuItem: React.FC<MenuItemProps> = ({
     };
   }, [text, image, repetitions, speed]);
 
-  const handleMouseEnter = (ev: React.MouseEvent<HTMLAnchorElement>) => {
+  // Intersection Observer for viewport center detection
+  useEffect(() => {
+    if (!itemRef.current) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !isAnimating) {
+            // Element is in center of viewport
+            triggerAnimation();
+          }
+        });
+      },
+      {
+        threshold: 0.5, // Trigger when 50% of element is visible
+        rootMargin: "0px",
+      },
+    );
+
+    observer.observe(itemRef.current);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
+  const triggerAnimation = () => {
     if (!itemRef.current || !marqueeRef.current || !marqueeInnerRef.current)
       return;
+
+    setIsAnimating(true);
+
+    // Determine which edge to animate from based on position
     const rect = itemRef.current.getBoundingClientRect();
-    const edge = findClosestEdge(
-      ev.clientX - rect.left,
-      ev.clientY - rect.top,
-      rect.width,
-      rect.height,
-    );
+    const viewportCenter = window.innerHeight / 2;
+    const itemCenter = rect.top + rect.height / 2;
+    const edge = itemCenter < viewportCenter ? "top" : "bottom";
 
     gsap
       .timeline({ defaults: animationDefaults })
@@ -158,21 +174,17 @@ const MenuItem: React.FC<MenuItemProps> = ({
       .to([marqueeRef.current, marqueeInnerRef.current], { y: "0%" }, 0);
   };
 
-  const handleMouseLeave = (ev: React.MouseEvent<HTMLAnchorElement>) => {
-    if (!itemRef.current || !marqueeRef.current || !marqueeInnerRef.current)
-      return;
-    const rect = itemRef.current.getBoundingClientRect();
-    const edge = findClosestEdge(
-      ev.clientX - rect.left,
-      ev.clientY - rect.top,
-      rect.width,
-      rect.height,
-    );
+  const resetAnimation = () => {
+    if (!marqueeRef.current || !marqueeInnerRef.current) return;
+
+    setIsAnimating(false);
 
     gsap
       .timeline({ defaults: animationDefaults })
-      .to(marqueeRef.current, { y: edge === "top" ? "-101%" : "101%" }, 0)
-      .to(marqueeInnerRef.current, { y: edge === "top" ? "101%" : "-101%" }, 0);
+      .to(marqueeRef.current, { y: "101%" }, 0)
+      .to(marqueeInnerRef.current, { y: "-101%" }, 0)
+      .set(marqueeRef.current, { y: "101%" }, 0.6)
+      .set(marqueeInnerRef.current, { y: "-101%" }, 0.6);
   };
 
   return (
@@ -183,8 +195,6 @@ const MenuItem: React.FC<MenuItemProps> = ({
     >
       <span
         className="flex items-center justify-center h-full relative cursor-pointer uppercase no-underline font-semibold text-[4vh]"
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
         style={{ color: textColor }}
       >
         {text}
