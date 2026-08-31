@@ -26,7 +26,7 @@ export default async function AgencyHome({ params }: Props) {
       <Hero agency={agency} />
       <PropertyShowcase />
       <Statistics />
-      <PropertyList properties={topProperties} />
+      <PropertyList properties={topProperties} agency={agency} />
       <div style={{ height: "600px", position: "relative" }}>
         <FlowingMenu
           items={demoItems}

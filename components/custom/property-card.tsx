@@ -12,17 +12,23 @@ import {
 import Link from "next/link";
 import { useState, useRef, useCallback } from "react";
 import type { Property } from "@/lib/properties";
+import { getAgency } from "@/lib/agencies";
 
 interface PropertyCardProps {
   property: Property;
   index: number;
+  agency?: string;
 }
 
-export default function PropertyCard({ property, index }: PropertyCardProps) {
+export default function PropertyCard({
+  property,
+  index,
+  agency,
+}: PropertyCardProps) {
   const isSale = property.status === "For Sale";
   const [isLiked, setIsLiked] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
-
+  const company = getAgency(agency);
   // ── 3D Tilt Physics ──
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -295,7 +301,7 @@ export default function PropertyCard({ property, index }: PropertyCardProps) {
 
           {/* CTA — Magnetic Fill */}
           <Link
-            href={`/properties/${property.id}`}
+            href={`/${agency}/properties/${property.id}`}
             className="mt-auto pt-5 block"
           >
             <motion.div
