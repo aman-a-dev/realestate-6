@@ -113,6 +113,12 @@ export const agencies = {
     phone: "+251 000 000 000",
     location: "Addis Ababa, Ethiopia",
   },
+  hammer: {
+    name: "Hammer RealEstate",
+    logo: "/agencies/hammer.png",
+    phone: "+251 000 000 000",
+    location: "Addis Ababa, Ethiopia",
+  },
   default: {
     name: "Real Estate",
     logo: "/logo.png",
