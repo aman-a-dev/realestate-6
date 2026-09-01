@@ -71,6 +71,48 @@ export const agencies = {
     phone: "+251 000 000 000",
     location: "Addis Ababa, Ethiopia",
   },
+  loyal: {
+    name: "Loyal RealEstate",
+    logo: "/agencies/loyal.png",
+    phone: "+251 000 000 000",
+    location: "Addis Ababa, Ethiopia",
+  },
+  ramz: {
+    name: "Ramz RealEstate",
+    logo: "/agencies/ramz.png",
+    phone: "+251 000 000 000",
+    location: "Addis Ababa, Ethiopia",
+  },
+  tracon: {
+    name: "Tracon RealEstate",
+    logo: "/agencies/tracon.png",
+    phone: "+251 000 000 000",
+    location: "Addis Ababa, Ethiopia",
+  },
+  homego: {
+    name: "Homego Properties",
+    logo: "/agencies/homego.png",
+    phone: "+251 000 000 000",
+    location: "Addis Ababa, Ethiopia",
+  },
+  twof: {
+    name: "2F Properties",
+    logo: "/agencies/twof.png",
+    phone: "+251 000 000 000",
+    location: "Addis Ababa, Ethiopia",
+  },
+  netsa: {
+    name: "Netsa Properties",
+    logo: "/agencies/netsa.png",
+    phone: "+251 000 000 000",
+    location: "Addis Ababa, Ethiopia",
+  },
+  wahs: {
+    name: "WAHS Properties",
+    logo: "/agencies/wahs.png",
+    phone: "+251 000 000 000",
+    location: "Addis Ababa, Ethiopia",
+  },
   default: {
     name: "Real Estate",
     logo: "/logo.png",
