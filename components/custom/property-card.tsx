@@ -28,7 +28,6 @@ export default function PropertyCard({
   const isSale = property.status === "For Sale";
   const [isLiked, setIsLiked] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
-  const company = getAgency(agency);
   // ── 3D Tilt Physics ──
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);

@@ -11,9 +11,13 @@ import { usePathname } from "next/navigation";
 
 interface PropertyListProps {
   properties: Property[];
+  agency?: string; // ✅ added
 }
 
-export default function PropertyList({ properties }: PropertyListProps) {
+export default function PropertyList({
+  properties,
+  agency,
+}: PropertyListProps) {
   const pathname = usePathname();
 
   if (properties.length === 0) {
@@ -49,7 +53,6 @@ export default function PropertyList({ properties }: PropertyListProps) {
           transition={{ duration: 0.6 }}
           className="text-center mb-12 md:mb-20"
         >
-          {/* Title - Simplified for better visibility */}
           <div className="mb-2 md:mb-4">
             <StaggeredPopInView
               text="Properties"
@@ -58,7 +61,6 @@ export default function PropertyList({ properties }: PropertyListProps) {
               className="text-3xl sm:text-4xl md:text-6xl font-black text-foreground tracking-tight"
             />
           </div>
-          {/* FlipFadeText with better visibility */}
           <div>
             <StaggeredPopInView
               text="Discover from small house to big building"
@@ -71,7 +73,12 @@ export default function PropertyList({ properties }: PropertyListProps) {
       )}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         {properties.map((property, index) => (
-          <PropertyCard key={property.id} property={property} index={index} />
+          <PropertyCard
+            key={property.id}
+            property={property}
+            index={index}
+            agency={agency}
+          />
         ))}
       </section>
       <div className="flex justify-center items-center my-6">
