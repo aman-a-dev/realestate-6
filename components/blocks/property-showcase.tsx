@@ -197,11 +197,9 @@ export default function PropertyShowcase() {
                   sizes="100vw"
                   priority={index < 2}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent blur-md" />
               </div>
 
-              {/* Diagonal Accent Sweep Line */}
               <div
                 ref={(el) => {
                   if (el) el.classList.add("diagonal-line");
@@ -216,7 +214,7 @@ export default function PropertyShowcase() {
               {/* Bold Heading Only */}
               <div className="feature-heading absolute inset-0 flex items-end p-8 md:p-16 lg:p-24">
                 <div className="flex items-end gap-4 md:gap-6">
-                  <span className="text-6xl md:text-8xl lg:text-9xl font-black text-white/10 leading-none select-none">
+                  <span className="text-6xl md:text-8xl lg:text-9xl font-black text-foreground leading-none select-none">
                     0{index + 1}
                   </span>
 
@@ -231,7 +229,6 @@ export default function PropertyShowcase() {
                 </div>
               </div>
 
-              {/* Top-Right Corner Diagonal Accent */}
               <div
                 className="absolute top-0 right-0 w-32 h-32 md:w-48 md:h-48 opacity-20"
                 style={{
