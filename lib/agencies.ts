@@ -72,7 +72,7 @@ export const agencies = {
     location: "Addis Ababa, Ethiopia",
   },
   loyal: {
-    name: "Loyal RealEstate",
+    name: "Loyal Homes",
     logo: "/agencies/loyal.png",
     phone: "+251 000 000 000",
     location: "Addis Ababa, Ethiopia",
