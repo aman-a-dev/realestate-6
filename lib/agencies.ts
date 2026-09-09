@@ -119,6 +119,24 @@ export const agencies = {
     phone: "+251 000 000 000",
     location: "Addis Ababa, Ethiopia",
   },
+  pick: {
+    name: "Pick RealEstate",
+    logo: "/agencies/pick.png",
+    phone: "+251 000 000 000",
+    location: "Addis Ababa, Ethiopia",
+  },
+  ethiobest: {
+    name: "ethiobest RealEstate",
+    logo: "/agencies/ethiobest.png",
+    phone: "+251 000 000 000",
+    location: "Addis Ababa, Ethiopia",
+  },
+  neud: {
+    name: "Neud RealEstate",
+    logo: "/agencies/neud.png",
+    phone: "+251 000 000 000",
+    location: "Addis Ababa, Ethiopia",
+  },
   default: {
     name: "Real Estate",
     logo: "/logo.png",
